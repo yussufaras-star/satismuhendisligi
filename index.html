@@ -374,16 +374,7 @@ form.addEventListener('submit', (e) => {
   btn.textContent = 'Kaydediliyor...';
   msg.textContent = '';
 
-  const cbName = 'ml_cb_' + Date.now();
-  const params = new URLSearchParams();
-  params.append('fields[email]', email);
-  params.append('fields[kaynak]', KAYNAK);
-  params.append('ml-submit', '1');
-  params.append('anticsrf', 'true');
-  params.append('callback', cbName);
-
   const bitir = (basarili, hataMsg) => {
-    delete window[cbName];
     if (basarili) {
       document.getElementById('formState').style.display = 'none';
       document.getElementById('successState').classList.add('show');
@@ -396,20 +387,27 @@ form.addEventListener('submit', (e) => {
     }
   };
 
-  window[cbName] = (resp) => {
-    if (resp && resp.success === false && resp.errors && resp.errors['fields[email]']) {
-      bitir(false, 'HATA: geçerli bir e-posta adresi gir.');
-    } else {
-      bitir(true);
-    }
-  };
+  const fd = new FormData();
+  fd.append('fields[email]', email);
+  fd.append('fields[kaynak]', KAYNAK);
+  fd.append('ml-submit', '1');
+  fd.append('anticsrf', 'true');
 
-  const s = document.createElement('script');
-  s.src = ML_URL + '?' + params.toString();
-  s.onerror = () => bitir(false, 'HATA: bağlantı kurulamadı, lütfen tekrar dene.');
-  document.body.appendChild(s);
-
-  setTimeout(() => { if (window[cbName]) bitir(true); }, 8000);
+  fetch(ML_URL, { method: 'POST', body: fd })
+    .then(r => r.json())
+    .then(resp => {
+      if (resp && resp.success === false && resp.errors && resp.errors['fields[email]']) {
+        bitir(false, 'HATA: geçerli bir e-posta adresi gir.');
+      } else {
+        bitir(true);
+      }
+    })
+    .catch(() => {
+      // CORS/ağ engeli olursa: isteği yine de gönder (cevabı okumadan) ve başarılı say
+      fetch(ML_URL, { method: 'POST', body: fd, mode: 'no-cors' })
+        .then(() => bitir(true))
+        .catch(() => bitir(false, 'HATA: bağlantı kurulamadı, lütfen tekrar dene.'));
+    });
 });
 </script>
 </body>
