@@ -205,7 +205,7 @@ footer a:hover{text-decoration:underline}
     <h1>Satış kaybetmiyorsun.<br>Sistemin <span class="hl">bug veriyor.</span></h1>
     <p class="sub">Ezber teknik yok, motivasyon nutku yok. <b>20.000+ soğuk arama</b> ve <b>1.200+ birebir satış koçluğunun</b> saha verisiyle: her gün bir bug, bir hikaye, bir görev. Çünkü satış öğretilmez — <b>ölçülür.</b></p>
     <div class="cta-row">
-      <a class="btn-main" href="#katil">Bekleme listesine katıl</a>
+      <a class="btn-main" href="#kayit">Bekleme listesine katıl</a>
       <span class="micro"><b>✓</b> Ücretsiz · 10 saniyede katıl</span>
     </div>
 
@@ -291,7 +291,7 @@ footer a:hover{text-decoration:underline}
     </div>
   </section>
 
-  <section class="card" id="katil">
+  <section class="card" id="kayit">
     <div id="formState">
       <span class="k">// BEKLEME LİSTESİ</span>
       <h2>Eğitim açılmadan içeride ol</h2>
@@ -378,7 +378,7 @@ form.addEventListener('submit', (e) => {
     if (basarili) {
       document.getElementById('formState').style.display = 'none';
       document.getElementById('successState').classList.add('show');
-      document.getElementById('katil').scrollIntoView({behavior:'smooth', block:'center'});
+      document.getElementById('kayit').scrollIntoView({behavior:'smooth', block:'center'});
     } else {
       msg.textContent = hataMsg || 'HATA: kayıt tamamlanamadı, lütfen tekrar dene.';
       msg.classList.add('err');
